@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About - Flight Booking</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        main {
+            flex: 1;
+        }
+        footer {
+            text-align: center;
+            padding: 22px 0;
+            background: linear-gradient(90deg, #e0eafc 60%, #cfdef3 100%);
+            color: #555;
+            font-size: 1em;
+            letter-spacing: 1px;
+            box-shadow: 0 -2px 8px rgba(0,91,170,0.05);
+            /* DO NOT use position: fixed here */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Flight Booking</h1>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">Home</a></li>
+                <li><a href="flights.html">Flights</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section style="background: #f7fbff; border-radius: 14px; box-shadow: 0 2px 12px rgba(0,91,170,0.08); padding: 32px 28px; margin-bottom: 32px;">
+            <h2 style="color: #007aaa; font-size: 2.2em; margin-top: 0; display: flex; align-items: center; gap: 12px;">
+                <span style="font-size:1.2em;">&#9992;&#65039;</span> About MNK Airlines
+            </h2>
+            <p style="font-size: 1.15em; color: #333; margin-bottom: 18px;">
+                <strong>MNK Airlines</strong> is dedicated to making air travel <span style="color:#00c6fb;font-weight:600;">simple</span> and <span style="color:#00c6fb;font-weight:600;">affordable</span> for everyone. Founded in <b>2024</b>, we offer seamless online booking for both domestic and international flights, ensuring a smooth journey from start to finish.
+            </p>
+            <ul style="font-size: 1.08em; color: #444; margin-bottom: 0;">
+                <li><b>Founded:</b> 2024</li>
+                <li><b>Mission & Vision:</b> Making air travel simple and affordable</li>
+                <li><b>What We Do:</b> Easy online booking, best fares, and a seamless travel experience for our customers.</li>
+            </ul>
+        </section>
+
+        <section style="background: #e0eafc; border-radius: 14px; box-shadow: 0 2px 12px rgba(0,91,170,0.06); padding: 28px 24px; margin-bottom: 32px;">
+            <h3 style="color: #005baa; font-size: 1.5em; margin-top: 0; display: flex; align-items: center; gap: 10px;">
+                <span style="font-size:1.1em;">&#128100;</span> Founders & Leadership Team
+            </h3>
+            <ul style="font-size: 1.08em; color: #333; margin-bottom: 0;">
+                <li><b>Founder:</b> Nithish Kumar</li>
+                <li><b>CEO / Managing Director:</b> Praveen</li>
+                <li><b>CTO (Chief Technology Officer):</b> Aathil</li>
+                <li><b>COO (Chief Operating Officer):</b> Prem Kumar</li>
+                <li><b>Other Key Team Members:</b> Sabarish, Pranesh, Rithish</li>
+            </ul>
+        </section>
+
+        <section style="background: #f7fbff; border-radius: 14px; box-shadow: 0 2px 12px rgba(0,91,170,0.08); padding: 28px 24px;">
+            <h3 style="color: #005baa; font-size: 1.5em; margin-top: 0; display: flex; align-items: center; gap: 10px;">
+                <span style="font-size:1.1em;">&#128222;</span> Contact Information
+            </h3>
+            <ul style="font-size: 1.08em; color: #333;">
+                <li><b>Headquarters:</b> Koomapatti</li>
+                <li><b>Email for Support:</b> <a href="mailto:mnkairlines@gmail.com" style="color:#005baa;text-decoration:underline;">mnkairlines@gnail.com</a></li>
+                <li><b>Helpline Number:</b> <a href="tel:09090990909" style="color:#005baa;text-decoration:underline;">09090990909</a></li>
+            </ul>
+        </section>
+    </main>
+    <footer id="site-footer"></footer>
+    <script>
+        // Data structure for footer
+        const footerData = {
+            year: 2025,
+            company: "Flight Booking",
+            rights: "All Rights Reserved."
+        };
+
+        // Render footer
+        document.getElementById('site-footer').innerHTML =
+            `&copy; ${footerData.year} ${footerData.company}. ${footerData.rights}`;
+    </script>
+
+</body>
+</html>

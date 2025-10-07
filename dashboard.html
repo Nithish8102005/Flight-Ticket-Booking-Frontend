@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - MNK Flight Booking</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .dashboard-img {
+            display: block;
+            margin: 32px auto 0 auto;
+            max-width: 90vw;
+            width: 100%;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(0,91,170,0.18);
+        }
+        main {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MNK Flight Booking</h1>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">Home</a></li>
+                <li><a href="flights.html">Flights</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h2>Welcome to MNK Flight Booking!</h2>
+        <p>Book your flights easily and quickly.</p>
+        <img src="https://i.postimg.cc/2jLnG49J/myflight-jpg.png"
+             alt="Your Flight Image"
+             class="dashboard-img"
+             style="width:100%;max-width:700px;display:block;margin:auto;">
+
+        <!-- Flight Search Form -->
+        <form id="flight-search-form" style="margin-top:32px;">
+            <input type="text" id="from" name="from" placeholder="From" required>
+            <input type="text" id="to" name="to" placeholder="To" required>
+            <input type="date" id="date" name="date" required>
+            <button type="submit">Search Flights</button>
+        </form>
+
+        <!-- Results Placeholder -->
+        <div id="flight-results" style="margin-top:24px;"></div>
+    </main>
+
+    <script>
+        // Expanded available flights data
+        const flights = [
+            { from: "Delhi", to: "Mumbai", date: "2025-09-30", flight: "MNK101", time: "10:00 AM" },
+            { from: "Delhi", to: "Bangalore", date: "2025-09-30", flight: "MNK102", time: "2:00 PM" },
+            { from: "Mumbai", to: "Delhi", date: "2025-09-30", flight: "MNK103", time: "6:00 PM" },
+            { from: "Chennai", to: "Delhi", date: "2025-09-30", flight: "MNK104", time: "8:00 AM" },
+            { from: "Delhi", to: "Chennai", date: "2025-09-30", flight: "MNK105", time: "11:00 AM" },
+            { from: "Bangalore", to: "Mumbai", date: "2025-09-30", flight: "MNK106", time: "3:00 PM" },
+            { from: "Mumbai", to: "Bangalore", date: "2025-09-30", flight: "MNK107", time: "5:00 PM" }
+        ];
+
+        document.getElementById('flight-search-form').onsubmit = function(e) {
+            e.preventDefault();
+            const from = document.getElementById('from').value.trim();
+            const to = document.getElementById('to').value.trim();
+            const date = document.getElementById('date').value;
+            const results = flights.filter(f =>
+                f.from.toLowerCase() === from.toLowerCase() &&
+                f.to.toLowerCase() === to.toLowerCase() &&
+                f.date === date
+            );
+            const resultsDiv = document.getElementById('flight-results');
+            if (results.length > 0) {
+                resultsDiv.innerHTML = "<h3>Available Flights:</h3>" + results.map(f =>
+                    `<div>
+                        <strong>Flight:</strong> ${f.flight} <br>
+                        <strong>Time:</strong> ${f.time}
+                    </div>`
+                ).join("<hr>");
+            } else {
+                resultsDiv.innerHTML = "<p>No flights found for your search.</p>";
+            }
+        };
+    </script>
+    <center>
+        <p>&copy; 2025 Flight Booking. All Rights Reserved.</p>
+    </center>
+</body>
+</html>

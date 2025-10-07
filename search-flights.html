@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Flights - Flight Booking</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Flight Booking</h1>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">Home</a></li>
+                <li><a href="flights.html">Flights</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h2>Search Flights</h2>
+        <form id="searchForm" class="passenger-form">
+            <label for="boarding">Boarding Place:</label>
+            <input type="text" id="boarding" name="boarding" required>
+
+            <label for="ending">Ending Place:</label>
+            <input type="text" id="ending" name="ending" required>
+
+            <button type="submit">Show Flights</button>
+        </form>
+        <div id="flightResults"></div>
+    </main>
+    <footer>
+        <p>&copy; 2025 Flight Booking. All Rights Reserved.</p>
+    </footer>
+    <script>
+const flights = [
+    { airline: "IndiGo", flightNo: "6E-203", boarding: "Delhi", ending: "Mumbai", price: 4200, package: "Economy" },
+    { airline: "Air India", flightNo: "AI-502", boarding: "Delhi", ending: "Bangalore", price: 4800, package: "Business" },
+    { airline: "SpiceJet", flightNo: "SG-401", boarding: "Mumbai", ending: "Chennai", price: 3999, package: "Economy" },
+    { airline: "Vistara", flightNo: "UK-701", boarding: "Delhi", ending: "Mumbai", price: 5100, package: "Premium Economy" },
+    // Add more sample flights as needed
+];
+
+document.getElementById('searchForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const boarding = document.getElementById('boarding').value.trim().toLowerCase();
+    const ending = document.getElementById('ending').value.trim().toLowerCase();
+    const results = flights.filter(f =>
+        f.boarding.toLowerCase() === boarding && f.ending.toLowerCase() === ending
+    );
+    const flightResults = document.getElementById('flightResults');
+    flightResults.innerHTML = '';
+    if (results.length === 0) {
+        flightResults.innerHTML = '<p>No flights found for selected route.</p>';
+    } else {
+        results.forEach(flight => {
+            flightResults.innerHTML += `
+                <div class="flight-card">
+                    <div class="flight-info">
+                        <h4>${flight.airline} <span class="flight-no">${flight.flightNo}</span></h4>
+                        <p><b>Boarding:</b> ${flight.boarding} &nbsp; <b>Ending:</b> ${flight.ending}</p>
+                        <p class="flight-price">₹${flight.price} <span class="per-person">/person</span></p>
+                        <p><b>Package:</b> ${flight.package}</p>
+                        <button class="book-btn" disabled>Book Now</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+});
+    </script>
+</body>
+</html>

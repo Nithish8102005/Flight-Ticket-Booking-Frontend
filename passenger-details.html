@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Passenger Details - Flight Booking</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .passenger-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .passenger-form label {
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .passenger-form input,
+        .passenger-form select {
+            padding: 8px;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            font-size: 1em;
+            margin-bottom: 2px;
+        }
+
+        .passenger-form button {
+            margin-top: 18px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Flight Booking</h1>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">Home</a></li>
+                <li><a href="flights.html">Flights</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h2>Passenger Details</h2>
+        <form class="passenger-form">
+            <label for="fullname">Full Name:</label>
+            <input type="text" id="fullname" name="fullname" required>
+
+            <label for="gender">Gender:</label>
+            <select id="gender" name="gender" required>
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="dob" required>
+
+            <label for="nationality">Nationality:</label>
+            <input type="text" id="nationality" name="nationality" required>
+
+            <label for="passport">Passport/ID Number:</label>
+            <input type="text" id="passport" name="passport">
+
+            <label for="expiry">Passport Expiry Date:</label>
+            <input type="date" id="expiry" name="expiry">
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="mobile">Mobile Number:</label>
+            <input type="tel" id="mobile" name="mobile" required>
+
+            <label for="altphone">Alternate Phone Number:</label>
+            <input type="tel" id="altphone" name="altphone">
+
+            <label for="meal">Meal Preference:</label>
+            <select id="meal" name="meal">
+                <option value="">Select</option>
+                <option>Vegetarian</option>
+                <option>Non-Veg</option>
+                <option>Vegan</option>
+                <option>Jain</option>
+            </select>
+
+            <label for="seat">Seat Preference:</label>
+            <select id="seat" name="seat">
+                <option value="">Select</option>
+                <option>Window</option>
+                <option>Aisle</option>
+                <option>Extra Legroom</option>
+            </select>
+
+            <label for="assistance">Special Assistance:</label>
+            <input type="text" id="assistance" name="assistance">
+
+            <label for="ffn">Frequent Flyer Number:</label>
+            <input type="text" id="ffn" name="ffn">
+
+            <button type="submit">Continue</button>
+        </form>
+    </main>
+    <center>
+        <p>&copy; 2025 Flight Booking. All Rights Reserved.</p>
+    </center>
+    <script>
+document.querySelector('.passenger-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    window.location.href = 'search-flights.html';
+});
+</script>
+</body>
+</html>

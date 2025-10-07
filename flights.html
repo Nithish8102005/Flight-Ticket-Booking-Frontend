@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flights - Flight Booking</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Flight Booking</h1>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">Home</a></li>
+                <li><a href="flights.html">Flights</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="user-greeting" id="userGreeting" style="display:none;">
+        Welcome, <span id="greetUser"></span>!
+        <button class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
+    <main>
+        <section>
+            <h2>Available Flights</h2>
+            <div class="flight-results" id="publicFlightsList"></div>
+        </section>
+    </main>
+    <center>
+        <p>&copy; 2025 Flight Booking. All Rights Reserved.</p>
+    </center>
+    <script src="script.js"></script>
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const publicFlightsList = document.getElementById('publicFlightsList');
+    let flights = JSON.parse(localStorage.getItem('flights')) || [];
+
+    // If no flights in localStorage, use 10 sample flights
+    if (flights.length === 0) {
+        flights = [
+            {
+                airline: "IndiGo",
+                flightNo: "6E-203",
+                image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+                depart: "07:30",
+                arrive: "09:45",
+                duration: "2h 15m",
+                price: 4200,
+                model: "Airbus A320",
+                seats: 180
+            },
+            {
+                airline: "Air India",
+                flightNo: "AI-502",
+                image: "https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=400&q=80",
+                depart: "10:15",
+                arrive: "12:30",
+                duration: "2h 15m",
+                price: 4800,
+                model: "Boeing 737",
+                seats: 162
+            },
+            {
+                airline: "SpiceJet",
+                flightNo: "SG-401",
+                image: "https://images.unsplash.com/photo-1515442261605-cd4ce40f1d89?auto=format&fit=crop&w=400&q=80",
+                depart: "14:00",
+                arrive: "16:10",
+                duration: "2h 10m",
+                price: 3999,
+                model: "Bombardier Q400",
+                seats: 78
+            },
+            {
+                airline: "Vistara",
+                flightNo: "UK-701",
+                image: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80",
+                depart: "09:00",
+                arrive: "11:20",
+                duration: "2h 20m",
+                price: 5100,
+                model: "Airbus A320neo",
+                seats: 186
+            },
+            {
+                airline: "Go First",
+                flightNo: "G8-305",
+                image: "https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?auto=format&fit=crop&w=400&q=80",
+                depart: "13:30",
+                arrive: "15:45",
+                duration: "2h 15m",
+                price: 4300,
+                model: "Airbus A320",
+                seats: 180
+            },
+            {
+                airline: "AirAsia",
+                flightNo: "I5-123",
+                image: "https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=400&q=80",
+                depart: "16:00",
+                arrive: "18:10",
+                duration: "2h 10m",
+                price: 4100,
+                model: "Airbus A320",
+                seats: 180
+            },
+            {
+                airline: "Alliance Air",
+                flightNo: "9I-509",
+                image: "https://images.unsplash.com/photo-1515442261605-cd4ce40f1d89?auto=format&fit=crop&w=400&q=80",
+                depart: "06:45",
+                arrive: "08:55",
+                duration: "2h 10m",
+                price: 3900,
+                model: "ATR 72",
+                seats: 70
+            },
+            {
+                airline: "TruJet",
+                flightNo: "2T-215",
+                image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+                depart: "17:20",
+                arrive: "19:30",
+                duration: "2h 10m",
+                price: 3700,
+                model: "ATR 72",
+                seats: 72
+            },
+            {
+                airline: "Star Air",
+                flightNo: "S5-101",
+                image: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80",
+                depart: "11:10",
+                arrive: "13:25",
+                duration: "2h 15m",
+                price: 4500,
+                model: "Embraer ERJ-145",
+                seats: 50
+            },
+            {
+                airline: "Akasa Air",
+                flightNo: "QP-501",
+                image: "https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?auto=format&fit=crop&w=400&q=80",
+                depart: "19:00",
+                arrive: "21:10",
+                duration: "2h 10m",
+                price: 4600,
+                model: "Boeing 737 MAX",
+                seats: 189
+            }
+        ];
+    }
+
+    publicFlightsList.innerHTML = "";
+    flights.forEach(flight => {
+        const card = document.createElement('div');
+        card.className = 'flight-card';
+        card.innerHTML = `
+            <img src="${flight.image}" alt="${flight.airline} ${flight.model}">
+            <div class="flight-info">
+                <h4>${flight.airline} <span class="flight-no">${flight.flightNo}</span></h4>
+                <p><b>Departure:</b> ${flight.depart} &nbsp; <b>Arrival:</b> ${flight.arrive}</p>
+                <p><b>Duration:</b> ${flight.duration}</p>
+                <p><b>Aircraft:</b> ${flight.model} &nbsp; <b>Seats:</b> ${flight.seats}</p>
+                <p class="flight-price">₹${flight.price} <span class="per-person">/person</span></p>
+                <button class="book-btn" disabled>Book Now</button>
+            </div>
+        `;
+        publicFlightsList.appendChild(card);
+    });
+});
+</script>
+</body>
+</html>
